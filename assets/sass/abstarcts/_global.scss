@@ -1,0 +1,222 @@
+@use "../abstarcts/mixins"as *;
+
+// ===============================================
+// Fonts
+// ===============================================
+// @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap');
+
+// ===============================================
+// Global
+// ===============================================
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  @include transition(all, 0.3);
+}
+
+::selection {
+  color: $white;
+  background-color: $main-color;
+}
+
+html {
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Cairo', sans-serif;
+
+  &::-webkit-scrollbar {
+    inline-size: 7px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: #f6f3f6;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: $main-color;
+    border-radius: 5px;
+  }
+}
+
+a {
+  text-decoration: none;
+  color: $font-color;
+}
+
+p {
+  @include font(400, 1rem, $font-color);
+  line-height: 2.5;
+  margin-block-end: 0;
+
+  @include breakpoints(sm) {
+    font-size: .9rem;
+  }
+}
+
+h1,
+h2 {
+  line-height: 1.7;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.phone-number {
+  direction: ltr;
+  unicode-bidi: embed;
+  @include rtl(text-align, start, end);
+}
+
+.owl-nav {
+  display: none;
+}
+
+// ============= Section ===================
+section {
+  margin-block: 5rem;
+
+  @include breakpoints(md) {
+    padding-block: 2rem;
+  }
+
+  .section-title--container {
+    margin-block-end: 5rem;
+
+    @include breakpoints(md) {
+      margin-block-end: 1rem;
+    }
+
+    .section-title {
+      position: relative;
+      @include font(700, 2rem, $sec-color);
+      @include flex(center, center, column);
+      inline-size: fit-content;
+      margin-inline: auto;
+
+      &::after,
+      &::before {
+        position: absolute;
+        inset-block-end: -50%;
+      }
+
+      &::after {
+        content: "\f0c4";
+        font-family: "Font Awesome 6 free";
+        font-weight: 700;
+        font-size: 1rem;
+        z-index: 2;
+        background: $white;
+        padding-inline: 0.2rem;
+
+        @include breakpoints(sm) {
+          font-size: 12px;
+        }
+      }
+
+      &::before {
+        content: '';
+        inline-size: 100%;
+        block-size: 1px;
+        background-color: $sec-color;
+        inset-block-end: -27%;
+      }
+
+      @include breakpoints(md) {
+        font-size: 1.5rem;
+      }
+
+    }
+  }
+}
+
+.section-title {
+  @include font(700, 2rem, $sec-color);
+  text-align: center;
+  margin-block-end: 3rem;
+  @include flex(center, center, column);
+
+  @include breakpoints(md) {
+    font-size: 1.5rem;
+  }
+}
+
+// ============= Buttons ===================
+.btn {
+  @include font(700, 20px, $white);
+  background-color: $main-color;
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  min-inline-size: 10rem;
+  transition: all .3s ease;
+
+  @include breakpoints(sm) {
+    font-size: 1rem;
+  }
+
+  &:hover {
+    background-color: $sec-color;
+    color: $white
+  }
+}
+
+
+// ============= Form ===================
+.form-title {
+  @include font(700, 1.25rem, $main-color);
+  margin-block-end: 2rem;
+
+  @include breakpoints(sm) {
+    font-size: 1rem;
+  }
+}
+
+.form-group {
+  &:not(:last-of-type) {
+    margin-block-end: 15px;
+  }
+
+  .form-control {
+    block-size: 2.8rem;
+    border-radius: 12px;
+    border: none;
+    background-color: rgba(131, 129, 248, 0.05);
+    @include font(400, 15px, $main-color);
+    padding: 8px 1.25rem;
+    box-shadow: 0 1px 6px 0px transparent;
+    transition: all .3s ease;
+
+    @include breakpoints(sm) {
+      font-size: .9rem
+    }
+
+    &::placeholder {
+      @include font(400, 0.9375rem, rgba(131, 129, 248, 0.7));
+
+      @include breakpoints(sm) {
+        font-size: .8rem
+      }
+    }
+
+    &:focus {
+      box-shadow: 0 1px 6px 0px rgba(131, 129, 248, 0.2);
+    }
+  }
+
+  textarea.form-control {
+    min-block-size: 5.1875rem;
+  }
+}
+
+.submit-btn {
+  display: block;
+  margin-block-start: 30px;
+  margin-inline: auto;
+}

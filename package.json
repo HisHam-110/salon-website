@@ -1,0 +1,25 @@
+{
+  "name": "salon_website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "start": "nuxt start"
+  },
+  "dependencies": {
+    "@nuxtjs/i18n": "^8.5.5",
+    "@popperjs/core": "^2.11.8",
+    "axios": "^1.7.7",
+    "bootstrap": "^5.3.3",
+    "nuxt": "^3.14.1592",
+    "nuxt-aos": "^1.2.5",
+    "sass": "^1.81.0",
+    "swiper": "^11.1.15",
+    "vue": "latest",
+    "vue-router": "latest"
+  }
+}

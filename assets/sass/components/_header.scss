@@ -1,0 +1,331 @@
+@use "../abstarcts/mixins"as *;
+
+header {
+  position: relative;
+  background-color: rgba(251, 235, 229, 0.4);
+  overflow: hidden;
+
+  &::after,
+  &::before {
+    position: absolute;
+    content: "";
+    background: linear-gradient(to bottom, rgba(252, 200, 133, 0.3), rgba(236, 142, 108, 0.25), rgba(131, 129, 248, 0.25));
+    @include size(30rem, 30rem);
+    border-radius: 50%;
+    filter: blur(30px);
+    z-index: -1;
+  }
+
+  &::after {
+    inset-block-end: 0;
+    inset-inline-end: 0;
+    transform: rotate(50deg);
+  }
+
+  &::before {
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    transform: rotate(-125deg)
+  }
+
+  .main-nav {
+    @include flex(space-between, center, row);
+    position: relative;
+    border-bottom-left-radius: .5rem;
+    border-bottom-right-radius: .5rem;
+    padding-block: 0;
+    transition: all .5s ease;
+    z-index: 1000;
+
+    .logo {
+      a {
+        .logo-icon {
+          @include size(3.5rem, auto);
+          margin-block: 0.5rem;
+          object-fit: contain;
+        }
+      }
+    }
+
+    .nav {
+      .nav-item {
+        .nav-link {
+          @include font(500, 1rem, $font-color);
+          text-transform: capitalize;
+          transition: all .3s ease;
+          border: 2.5px solid transparent;
+          border-radius: 10px;
+          transition: all .3s ease;
+
+          &:hover {
+            @include font(500, 1rem, $main-color);
+          }
+          @include breakpoints(md) {
+            // margin-block-end: 1.5rem;
+          }
+        }
+      }
+    }
+
+    .lang_switcher {
+      a {
+        @include flex(flex-start, center, row);
+        @include font(500, 1rem, $font-color);
+        gap: .5rem;
+        img {
+          @include size(1rem, 1rem);
+          object-fit: contain;
+          filter: brightness(0) saturate(100%) invert(9%) sepia(26%) saturate(16%) hue-rotate(315deg) brightness(97%) contrast(90%);
+        }
+        span {
+          transition: all .3s ease;
+          &:hover {
+            color: $main-color;
+          }
+        }
+      }
+    }
+
+    &.fixed,
+    &.white-fixed {
+      position: fixed;
+      border-radius: 0;
+      background-color: $white;
+      inset-block-start: 0;
+      inset-inline: 0;
+      inline-size: 100%;
+      // justify-content: space-around;
+      padding-block: 0;
+      z-index: 1000;
+      box-shadow: 0 0.2px 12px 0px rgba(252, 200, 133, 0.4);
+      // border-radius: .5rem;
+      border-bottom-left-radius: .5rem;
+      border-bottom-right-radius: .5rem;
+    }
+
+    @include breakpoints(md) {
+      @include flex(flex-start, flex-start, column);
+      @include size(100%, 4rem);
+      position: absolute;
+      background-color: $white;
+      inset: 0;
+
+      &.open {
+        background-color: $white;
+        block-size: 100vh;
+        transition: all .5s ease;
+        z-index: 1000;
+
+        .nav,
+        .lang_switcher {
+          display: flex;
+        }
+
+        .logo {
+          .menu {
+            .burger-line {
+              &:nth-of-type(1) {
+                transform: rotate(45deg);
+                inset-block-start: .6rem;
+              }
+              &:nth-of-type(2) {
+                transform: rotate(-45deg);
+              }
+              &:last-of-type {
+                display: none;
+              }
+            }
+          }
+        }
+
+        &.fixed {
+          justify-content: unset
+        }
+      }
+
+      .logo {
+        @include flex(space-between, center, row);
+        inline-size: 100%;
+        margin-inline: auto;
+        a {
+          .logo-icon {
+            @include size(6rem, 3.2rem);
+          }
+
+          span {
+            font-size: 1.5rem;
+          }
+        }
+
+        .menu {
+          cursor: pointer;
+          user-select: none;
+          .burger-line {
+            display: block;
+            @include size(1.5rem, .1rem);
+            background-color: $sec-color;
+            border-radius: 1rem;
+            position: relative;
+            transition: all .5s ease;
+
+            &:not(:last-of-type) {
+              margin-block-end: .5rem;
+            }
+          }
+        }
+      }
+
+      .nav,
+      .lang_switcher {
+        @include flex(flex-start, flex-start, column);
+        margin-inline-start: 1rem;
+        transition: all .5s ease;
+        display: none;
+      }
+
+      .nav {
+        margin-block-start: 1rem;
+      }
+
+      .lang_switcher {
+        .nav-link {
+          margin-block-start: 1rem;
+          padding-inline-start: 1rem;
+        }
+      }
+    }
+  }
+
+  .landing-section {
+    block-size: calc(100vh - 80px);
+    padding-block-start: 2rem;
+    @include flex(center, center, row);
+
+    @include breakpoints(md) {
+      block-size: auto;
+      padding-block: 5rem 2rem;
+      @include flex(center, center, column-reverse);
+    }
+
+    .content {
+      @include flex(center, flex-start, column);
+      padding-inline: 1rem;
+
+      @include breakpoints(md) {
+        @include flex(center, center, column);
+        text-align: center
+      }
+
+      .subtitle {
+        @include flex(center, center, row);
+        @include font(400, 1.25rem, $sec-color);
+        text-transform: uppercase;
+
+        @include breakpoints(md) {
+          font-size: 1rem;
+        }
+
+        i {
+          transform: rotateZ(-90deg);
+          margin-inline-end: .5rem;
+        }
+      }
+
+      .heading {
+        @include font(700, 2rem, $main-color);
+        text-transform: capitalize;
+        margin-block: 1.5rem 2.5rem;
+        line-height: 1.6;
+
+        @include breakpoints(md) {
+          font-size: 1.6rem;
+        }
+
+        @include breakpoints(sm) {
+          font-size: 1.4rem;
+          margin-block: 1rem 2rem;
+        }
+      }
+
+      .app-btns {
+        @include flex(center, center, row);
+
+        .app-link {
+          max-inline-size: 10rem;
+          margin-inline: .5rem;
+
+          img {
+            max-inline-size: 100%;
+            object-fit: contain;
+          }
+        }
+
+        @include breakpoints(md) {
+          flex-direction: column;
+          .app-link {
+            &:not(:last-of-type) {
+              margin-block-end: 1.5rem;
+            }
+          }
+        }
+      }
+    }
+
+    .content-image {
+      img {
+        max-inline-size: 100%;
+        object-fit: contain;
+        transform: scale(1.2) translateY(18px) rotate(-45deg);
+        @include rtl(transform, scale(1.2) translateY(18px) rotate(0), scale(1.2) translateY(18px) rotate(-45deg));
+        z-index: 1;
+        position: relative;
+
+        @include breakpoints(sm) {
+            @include rtl(transform, scale(1) translateY(0) rotate(-28deg), scale(1) translateY(0) rotate(-28deg));
+        }
+      }
+    }
+
+    .social {
+      inset-inline-end: 2rem;
+      @include flex(center, flex-end, column);
+
+      .social-icon {
+        @include flex(center, center, row);
+        @include size(2.2rem, 2.2rem);
+        color: $white;
+        background-color: $red;
+        border-radius: 50%;
+        transition: all .3s ease;
+        cursor: pointer;
+
+        img {
+          @include size(20px, 20px);
+          object-fit: contain;
+
+          @include breakpoints(md) {
+            @include size(16px, 16px);
+          }
+        }
+
+          &:hover {
+              background-color: $sec-color;
+          }
+
+          &:not(:last-of-type) {
+              margin-block-end: 1.25rem;
+
+              @include breakpoints(md) {
+                  margin-block-end: 1rem;
+              }
+          }
+      }
+
+      @include breakpoints(md) {
+        inset-inline-end: 1rem;
+        inset-block-end: 5%;
+        transform: translateY(5%);
+      }
+    }
+  }
+}

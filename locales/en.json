@@ -1,0 +1,44 @@
+{
+  "APP_NAME": "Salon",
+  "LANG": "العربية",
+  "SEO": {
+    "title": "Salon",
+    "description": "Our goal is to meet the grooming needs of both men and women.",
+    "keywords": "salon, beauty, hair, makeup, haircut, grooming"
+  },
+  "NAV": {
+    "home": "Home",
+    "services": "Services",
+    "app": "App",
+    "contact": "Contact Us"
+  },
+  "TITLES": {
+    "home": "Home",
+    "services": "Our Services",
+    "app": "App",
+    "terms": "Terms and Conditions",
+    "privacy": "Privacy Policy",
+    "contact": "Contact Us",
+    "contactInfo": "Contact Information",
+    "emailContact": "Contact via Email"
+  },
+  "FORMS": {
+    "Placeholders": {
+      "firstName": "First Name",
+      "lastName": "Last Name",
+      "phone": "Phone Number",
+      "email": "Email Address",
+      "message": "Message"
+    }
+  },
+  "BUTTONS": {
+    "send": "Send"
+  },
+  "MESSAGES": {
+    "success": "Your feedback has been sent successfully",
+    "failed": "An error occurred while sending your feedback",
+    "validationAllFieldsRequired": "All fields are required",
+    "validationInvalidEmail": "Please enter a valid email address",
+    "validationInvalidPhone": "The phone number must be 12 digits"
+  }
+}

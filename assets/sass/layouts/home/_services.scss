@@ -1,0 +1,50 @@
+@use "../../abstarcts/mixins"as *;
+@use "../../abstarcts/variables"as *;
+
+.services {
+  .item {
+    @include flex(center, center, column);
+  }
+  .service-image {
+    @include flex(center, center, row);
+    @include size(9rem, 9rem);
+    margin-block-end: 1.5rem;
+    border-radius: 50%;
+    padding: 2rem;
+    background: linear-gradient(to bottom, rgba(252, 200, 133, 0.1), rgba(236, 142, 108, 0.1), rgba(131, 129, 248, 0.1));
+    
+    img {
+      max-inline-size: 100%;
+      object-fit: contain;
+    }
+    @include breakpoints(sm) {
+      @include size(8rem, 8rem);
+      padding: 1.5rem;
+    }
+  }
+
+  .service-content {
+    @include flex(center, center, column);
+    .service-title {
+      @include font(700, 1.25rem, $font-color);
+      margin-block-end: 1rem;
+      text-align: center;
+      @include breakpoints(sm) {
+          font-size: 1rem;
+      }
+    }
+
+    .service-copy {
+      @include font(400, .9rem, $font-color);
+      text-align: center;
+      @include lines(3);
+      inline-size: 80%;
+      @include breakpoints(md) {
+        inline-size: 90%;
+      }
+      @include breakpoints(sm) {
+        font-size: .8rem;
+      }
+    }
+  }
+}

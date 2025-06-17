@@ -1,0 +1,44 @@
+{
+  "APP_NAME": "صالون",
+  "LANG": "English",
+  "SEO": {
+    "title": "صالون",
+    "description": "هدفنا تلبية احتياجات العناية الخاص بالرجال والنساء",
+    "keywords": "صالون, salon, beauty, hair, makeup, حلاقة ,تجميل ,شعر"
+  },
+  "NAV": {
+    "home": "الرئيسية",
+    "services": "خدماتنا",
+    "app": "التطبيق",
+    "contact": "تواصل معنا"
+  },
+  "TITLES": {
+    "home": "الرئيسية",
+    "services": "خدماتنا",
+    "app": "التطبيق",
+    "terms": "الشروط والأحكام",
+    "privacy": "سياسة الخصوصية",
+    "contact": "تواصل معنا",
+    "contactInfo": "معلومات التواصل",
+    "emailContact": "التواصل عبر البريد"
+  },
+  "FORMS": {
+    "Placeholders": {
+      "firstName": "الاسم الأول",
+      "lastName": "الاسم الأخير",
+      "phone": "رقم الجوال",
+      "email": "البريد الإلكتروني",
+      "message": "ملاحظات"
+    }
+  },
+  "BUTTONS": {
+    "send": "إرسال"
+  },
+  "MESSAGES": {
+    "success": "تم إرسال ملاحظاتك بنجاح",
+    "failed": "حدث خطأ أثناء إرسال ملاحظاتك",
+    "validationAllFieldsRequired": "جميع الحقول مطلوبة",
+    "validationInvalidEmail": "برجاء ادخال بريد الكتروني صالح",
+    "validationInvalidPhone": "يجب أن يكون رقم الجوال مكونًا من 12 رقمًا"
+  }
+}
