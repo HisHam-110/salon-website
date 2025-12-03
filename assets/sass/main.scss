@@ -1,6 +1,3 @@
-@import './abstarcts/_variables';
-@import './abstarcts/_mixins';
-@import './abstarcts/_global';
-@import './components/header';
-@import './layouts/home';
-@import './components/footer';
+@use "./abstracts" as *;
+@use "./components" as *;
+@use "./layouts" as *;
