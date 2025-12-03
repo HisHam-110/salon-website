@@ -1,22 +1,24 @@
-@use "../abstarcts/mixins"as *;
+@use "../abstarcts/variables" as *; // <-- استدعاء المتغيرات
+@use "../abstarcts/mixins" as *; // <-- استدعاء الميكسينات
 
 footer {
   background-color: rgba(131, 129, 248, 0.1);
 
   .top-footer {
-      @include flex(space-between, center, row);
-      .logo {
-        @include size(auto, 3.5rem);
-        margin-block: .5rem;
-        img {
-          max-inline-size: 100%;
-          max-block-size: 100%;
-          object-fit: contain;
-        }
-        @include breakpoints(sm) {
-          @include size(6rem, 3.2rem);
-        }
+    @include flex(space-between, center, row);
+
+    .logo {
+      @include size(auto, 3.5rem);
+      margin-block: 0.5rem;
+      img {
+        max-inline-size: 100%;
+        max-block-size: 100%;
+        object-fit: contain;
       }
+      @include breakpoints(sm) {
+        @include size(6rem, 3.2rem);
+      }
+    }
 
     .footer-links {
       @include flex(center, center, row);
@@ -29,7 +31,7 @@ footer {
         .footer-link {
           @include font(500, 1rem, $font-color);
           text-transform: capitalize;
-          transition: all .3s ease;
+          transition: all 0.3s ease;
           text-decoration: none;
 
           &:hover {
@@ -37,6 +39,7 @@ footer {
           }
         }
       }
+
       @include breakpoints(md) {
         display: none;
       }
@@ -50,15 +53,15 @@ footer {
         @include size(1.8rem, 1.8rem);
         border-radius: 6px;
         background-color: $main-color;
-        transition: all .5s ease;
+        transition: all 0.5s ease;
         text-decoration: none;
 
         &:not(:last-of-type) {
-            margin-inline-end: 1rem
+          margin-inline-end: 1rem;
         }
 
         i {
-          @include font(500, .9rem, $white);
+          @include font(500, 0.9rem, $white);
           transform: rotate(0);
         }
 
