@@ -83,7 +83,7 @@ export default defineNuxtConfig({
   //
   runtimeConfig: {
     public: {
-      PORT: process.env.PORT || "3002",
+      PORT: process.env.PORT || "3109",
       API: process.env.API_URL || "https://salon-v2.spider-te8.com/api/v2/",
     },
   },
