@@ -1,2 +1,7 @@
-@forward "header";
-@forward "footer";
+// ../abstarcts/_index.scss
+
+@forward "variables"; // إعادة تصدير المتغيرات
+@forward "mixins"; // إعادة تصدير الميكسينات
+@forward "global"; // إعادة تصدير الـ global styles
+@forward "header"; // إعادة تصدير الـ header
+@forward "footer"; // إعادة تصدير الـ footer

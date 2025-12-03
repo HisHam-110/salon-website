@@ -1,5 +1,5 @@
-@use "../abstarcts/variables" as *; // <-- استدعاء المتغيرات
-@use "../abstarcts/mixins" as *; // <-- استدعاء الميكسينات
+@use "../abstarcts/variables" as *; // استدعاء المتغيرات
+@use "../abstarcts/mixins" as *; // استدعاء الميكسينات
 
 footer {
   background-color: rgba(131, 129, 248, 0.1);
@@ -10,11 +10,13 @@ footer {
     .logo {
       @include size(auto, 3.5rem);
       margin-block: 0.5rem;
+
       img {
         max-inline-size: 100%;
         max-block-size: 100%;
         object-fit: contain;
       }
+
       @include breakpoints(sm) {
         @include size(6rem, 3.2rem);
       }
@@ -22,8 +24,8 @@ footer {
 
     .footer-links {
       @include flex(center, center, row);
-      margin-bottom: 0rem;
-      padding-left: 0rem;
+      margin-bottom: 0;
+      padding-left: 0;
 
       li {
         margin-inline: 1rem;

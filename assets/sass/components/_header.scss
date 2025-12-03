@@ -1,5 +1,5 @@
-@use "../abstarcts/variables" as *;
-@use "../abstarcts/mixins" as *;
+@use "../abstarcts/variables" as *; // استدعاء المتغيرات
+@use "../abstarcts/mixins" as *; // استدعاء الميكسينات
 
 header {
   position: relative;
@@ -27,11 +27,80 @@ header {
     inset-inline-end: 0;
     transform: rotate(50deg);
   }
+
   &::before {
     inset-block-start: 0;
     inset-inline-start: 0;
     transform: rotate(-125deg);
   }
 
-  /* باقي الكود كما هو مع المتغيرات جاهزة للاستخدام */
+  .main-nav {
+    @include flex(space-between, center, row);
+    position: relative;
+    border-bottom-left-radius: 0.5rem;
+    border-bottom-right-radius: 0.5rem;
+    padding-block: 0;
+    transition: all 0.5s ease;
+    z-index: 1000;
+
+    .logo {
+      a {
+        .logo-icon {
+          @include size(3.5rem, auto);
+          margin-block: 0.5rem;
+          object-fit: contain;
+        }
+      }
+    }
+
+    .nav {
+      .nav-item {
+        .nav-link {
+          @include font(500, 1rem, $font-color);
+          text-transform: capitalize;
+          transition: all 0.3s ease;
+          border: 2.5px solid transparent;
+          border-radius: 10px;
+
+          &:hover {
+            @include font(500, 1rem, $main-color);
+          }
+        }
+      }
+    }
+
+    .lang_switcher {
+      a {
+        @include flex(flex-start, center, row);
+        @include font(500, 1rem, $font-color);
+        gap: 0.5rem;
+
+        img {
+          @include size(1rem, 1rem);
+          object-fit: contain;
+          filter: brightness(0) saturate(100%) invert(9%) sepia(26%)
+            saturate(16%) hue-rotate(315deg) brightness(97%) contrast(90%);
+        }
+
+        span {
+          transition: all 0.3s ease;
+          &:hover {
+            color: $main-color;
+          }
+        }
+      }
+    }
+  }
+
+  .landing-section {
+    block-size: calc(100vh - 80px);
+    padding-block-start: 2rem;
+    @include flex(center, center, row);
+
+    @include breakpoints(md) {
+      block-size: auto;
+      padding-block: 5rem 2rem;
+      @include flex(center, center, column-reverse);
+    }
+  }
 }
