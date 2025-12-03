@@ -1,8 +1,7 @@
-// https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: "2024-11-01",
   devtools: { enabled: true },
-  // Global page headers: Defines meta tags and favicon for the app
+
   app: {
     head: {
       meta: [
@@ -19,19 +18,18 @@ export default defineNuxtConfig({
       ],
     },
   },
-  // Global CSS: List of global stylesheets for the application
+
   css: [
     "~/assets/sass/main.scss",
     "bootstrap/dist/css/bootstrap.min.css",
     "swiper/css",
   ],
 
-  // Build configurations: Transpile certain packages during the build process
   build: {
     transpile: ["bootstrap", "@popperjs/core"],
+    postcss: {},
   },
 
-  // Auto-import components: Automatically import components in the project
   components: [
     {
       path: "~/components",
@@ -41,7 +39,6 @@ export default defineNuxtConfig({
 
   modules: [
     [
-      // i18n Configurations: Language support settings
       "@nuxtjs/i18n",
       {
         locales: [
@@ -70,7 +67,6 @@ export default defineNuxtConfig({
       },
     ],
     [
-      // AOS Configurations: Animate on scroll library settings
       "nuxt-aos",
       {
         duration: 800,
@@ -80,10 +76,13 @@ export default defineNuxtConfig({
     ],
   ],
 
-  //
+  server: {
+    host: "127.0.0.1",
+    port: 3105,
+  },
+
   runtimeConfig: {
     public: {
-      PORT: process.env.PORT || "3109",
       API: process.env.API_URL || "https://salon-v2.spider-te8.com/api/v2/",
     },
   },
