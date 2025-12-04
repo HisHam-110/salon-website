@@ -27,7 +27,6 @@ export default defineNuxtConfig({
 
   build: {
     transpile: ["bootstrap", "@popperjs/core"],
-    postcss: {},
   },
 
   components: [
@@ -75,11 +74,6 @@ export default defineNuxtConfig({
       },
     ],
   ],
-
-  server: {
-    host: "127.0.0.1",
-    port: 3105,
-  },
 
   runtimeConfig: {
     public: {
