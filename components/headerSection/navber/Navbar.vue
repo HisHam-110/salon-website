@@ -1,49 +1,90 @@
 <template>
-  <nav class="main-nav container" id="navbar" :class="{'fixed': isFixed, 'open': isMenuOpen}">
+  <nav class="main-nav container" id="navbar" :class="{ fixed: isFixed, open: isMenuOpen }">
     <div class="logo">
-      <a href="#">
+      <NuxtLink :to="localePath('/')" @click="closeMenu">
         <img
           src="/media/images/logo.png"
           alt="Salon Logo"
           class="logo-icon"
         />
-      </a>
-      <div class="menu" @click="toggleMenu">
+      </NuxtLink>
+      <button
+        type="button"
+        class="menu"
+        :aria-expanded="isMenuOpen"
+        aria-label="Toggle navigation"
+        @click="toggleMenu"
+      >
         <span class="burger-line"></span>
         <span class="burger-line"></span>
         <span class="burger-line"></span>
-      </div>
+      </button>
     </div>
+
     <ul class="nav justify-content-center">
       <li class="nav-item">
-        <a
-          class="nav-link active-tab"
+        <NuxtLink
+          class="nav-link"
+          :class="{ 'active-tab': isHome && (activeSection === '' || activeSection === 'home') }"
           aria-current="page"
-          href="#"
-          >{{$t('NAV.home')}}</a
+          :to="localePath('/')"
+          @click="closeMenu"
         >
+          {{ $t('NAV.home') }}
+        </NuxtLink>
       </li>
       <li class="nav-item">
-        <a class="nav-link services" href="#services">{{$t('NAV.services')}}</a>
+        <NuxtLink
+          class="nav-link services"
+          :class="{ 'active-tab': isHome && activeSection === 'services' }"
+          :to="`${localePath('/')}#services`"
+          @click="closeMenu"
+        >
+          {{ $t('NAV.services') }}
+        </NuxtLink>
       </li>
       <li class="nav-item">
-        <a class="nav-link application" href="#application">{{$t('NAV.app')}}</a>
+        <NuxtLink
+          class="nav-link application"
+          :class="{ 'active-tab': isHome && activeSection === 'application' }"
+          :to="`${localePath('/')}#application`"
+          @click="closeMenu"
+        >
+          {{ $t('NAV.app') }}
+        </NuxtLink>
       </li>
       <li class="nav-item">
-        <a class="nav-link contact" href="#contact">{{$t('NAV.contact')}}</a>
+        <NuxtLink
+          class="nav-link contact"
+          :class="{ 'active-tab': isHome && activeSection === 'contact' }"
+          :to="`${localePath('/')}#contact`"
+          @click="closeMenu"
+        >
+          {{ $t('NAV.contact') }}
+        </NuxtLink>
       </li>
     </ul>
+
     <div class="lang_switcher">
-      <a class="nav-link" aria-labelledby="Language Switcher" :href="$i18n.locale  == 'ar' ? 'en' : 'ar'">
+      <NuxtLink
+        class="nav-link"
+        aria-label="Language Switcher"
+        :to="switchLocalePath($i18n.locale === 'ar' ? 'en' : 'ar')"
+        @click="closeMenu"
+      >
         <span>{{ $t('LANG') }}</span>
         <img src="/media/images/header/globe.svg" alt="Language Switcher Icon" />
-      </a>
+      </NuxtLink>
     </div>
   </nav>
 </template>
 
 <script setup>
-  // Define reactive state for menu and active section
+  const switchLocalePath = useSwitchLocalePath();
+  const localePath = useLocalePath();
+  const route = useRoute();
+  const isHome = computed(() => route.path === localePath('/'));
+
   const isMenuOpen = ref(false);
   const isFixed = ref(false);
   const activeSection = ref('');
@@ -52,35 +93,35 @@
     isMenuOpen.value = !isMenuOpen.value;
   };
 
-  // Update the active section based on the scroll position
+  const closeMenu = () => {
+    isMenuOpen.value = false;
+  };
+
   const updateActiveSection = () => {
     let current = '';
     const sections = document.querySelectorAll('section');
 
     sections.forEach((section) => {
       const sectionTop = section.offsetTop;
-      if (window.scrollY >= sectionTop - 100) {
-        current = section.getAttribute('id');
+      if (window.scrollY >= sectionTop - 140) {
+        current = section.getAttribute('id') || '';
       }
     });
 
     activeSection.value = current;
   };
 
-  // Handle scroll event for sticky navbar and active tab update
+  const handleScroll = () => {
+    isFixed.value = window.scrollY > 20;
+    updateActiveSection();
+  };
+
   onMounted(() => {
-    window.addEventListener('scroll', () => {
-      isFixed.value = window.scrollY > 0;
-      updateActiveSection();
-    });
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
   });
 
-  // Clean up event listeners
   onBeforeUnmount(() => {
-    window.removeEventListener('scroll', updateActiveSection);
+    window.removeEventListener('scroll', handleScroll);
   });
 </script>
-
-<style>
-
-</style>

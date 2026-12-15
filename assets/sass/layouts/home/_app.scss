@@ -1,106 +1,72 @@
-@use "../../abstarcts/mixins"as *;
-@use "../../abstarcts/variables"as *;
+@use "../../abstarcts/mixins" as *;
+@use "../../abstarcts/variables" as *;
 
 // ===============================================
 // App section
 // ===============================================
 .app {
-    // background: linear-gradient(to bottom, rgba(252, 200, 133, 0), rgba(236, 142, 108, 0.05), rgba(131, 129, 248, 0.1));
+  .content-container {
+    @include flex(space-between, center, row);
 
-    .content-container {
-        @include flex(space-between, center, row);
+    .content-box {
+      @include breakpoints(md) {
+        @include flex(center, center, column);
+        text-align: center;
+        margin-block-start: 2rem;
+      }
 
+      .box-title {
+        @include font(700, 2rem, $main-color);
+        margin-block-end: 1.5rem;
 
-        .img-box {
-            max-block-size: 100%;
-            overflow: hidden;
+        @include breakpoints(md) {
+          font-size: 1.5rem;
+        }
+      }
 
-            img {
-                max-inline-size: 100%;
-                object-fit: contain;
-            }
+      .box-copy {
+        @include font(400, 15px, $font-color);
+        line-height: 2.8;
+        margin-block-end: 2.75rem;
+
+        @include breakpoints(sm) {
+          font-size: 0.9rem;
+        }
+      }
+
+      .app-btns {
+        @include flex(unset, center, row);
+
+        @include breakpoints(md) {
+          @include flex(center, center, column);
         }
 
-        .content-box {
-            @include breakpoints(md) {
-                @include flex(center, center, column);
-                text-align: center
+        .app-link {
+          max-inline-size: 10rem;
+          margin-inline: 0.5rem;
+          display: inline-block;
+          transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+            filter 0.3s ease;
+
+          &:hover {
+            transform: translateY(-4px) scale(1.03);
+            filter: drop-shadow(0 8px 16px rgba(130, 129, 248, 0.25));
+          }
+
+          img {
+            object-fit: contain;
+            max-inline-size: 100%;
+          }
+
+          @include breakpoints(md) {
+            max-inline-size: 10rem;
+
+            &:not(:last-of-type) {
+              margin-block-end: 1rem;
             }
-
-            .box-title {
-                @include font(700, 2rem, $main-color);
-                margin-block-end: 1.5rem;
-
-
-                @include breakpoints(md) {
-                    font-size: 1.5rem
-                }
-            }
-
-            .box-copy {
-                @include font(400, 15px, $font-color);
-                line-height: 2.8;
-                margin-block-end: 2.75rem;
-
-                @include breakpoints(sm) {
-                    font-size: .9rem;
-                }
-            }
-
-            .use-desc {
-                @include font(400, 15px, $red);
-                display: block;
-                margin-block-end: 4rem;
-                transition: all .3s ease;
-
-                @include breakpoints(md) {
-                    margin-block-end: 2rem;
-                }
-
-                span {
-                    margin-inline-end: 1.125rem;
-                }
-
-                img {
-                    @include size(1.25rem, 1.25rem);
-                    object-fit: contain;
-                    @include rtl(transform, rotate(180deg), unset);
-                }
-
-                &:hover {
-                    color: $main-color;
-
-                    img {
-                        filter: brightness(0) saturate(100%) invert(59%) sepia(52%) saturate(5827%) hue-rotate(125deg) brightness(96%) contrast(91%);
-                    }
-                }
-            }
-
-            .app-btns {
-                @include flex(unset, center, row);
-
-                @include breakpoints(md) {
-                    @include flex(center, center, column);
-                }
-
-                .app-link {
-                    max-inline-size: 10rem;
-                    margin-inline: 0.5rem;
-
-                    img {
-                        object-fit: contain;
-                        max-inline-size: 100%;
-                    }
-
-                    @include breakpoints(md) {
-                        max-inline-size: 10rem;
-
-                        &:not(:last-of-type) {
-                            margin-block-end: 1rem;
-                        }
-                    }
-                }
-            }
+          }
         }
+      }
     }
+  }
 }

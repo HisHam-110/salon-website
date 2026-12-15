@@ -1,11 +1,13 @@
 <!-- components/BaseSwiper.vue -->
 <template>
-  <Swiper
-    :modules="swiperModules"
-    v-bind="options"
-    :dir="$i18n.locale === 'ar' ? 'rtl' : 'ltr'">
-    <slot></slot>
-  </Swiper>
+  <ClientOnly>
+    <Swiper
+      :modules="swiperModules"
+      v-bind="options"
+      :dir="$i18n.locale === 'ar' ? 'rtl' : 'ltr'">
+      <slot></slot>
+    </Swiper>
+  </ClientOnly>
 </template>
 
 <script setup>

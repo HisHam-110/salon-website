@@ -23,6 +23,7 @@ export default defineNuxtConfig({
     "~/assets/sass/main.scss",
     "bootstrap/dist/css/bootstrap.min.css",
     "swiper/css",
+    "swiper/css/pagination",
   ],
 
   build: {

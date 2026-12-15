@@ -14,7 +14,6 @@
   padding: 0;
   margin: 0;
   box-sizing: border-box;
-  @include transition(all, 0.3);
 }
 
 ::selection {
@@ -74,6 +73,32 @@ ul {
   direction: ltr;
   unicode-bidi: embed;
   @include rtl(text-align, start, end);
+}
+
+.brand-word {
+  position: relative;
+  display: inline-block;
+  font-size: 1.35em;
+  font-weight: 900;
+  line-height: 1.25;
+  background: linear-gradient(135deg, $main-color 0%, $sec-color 65%, $third-color 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding-inline: 0.25rem;
+  z-index: 1;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0.1rem;
+    inset-block-end: 0.12em;
+    block-size: 0.18em;
+    border-radius: 999px;
+    background: linear-gradient(90deg, $main-color, $sec-color, $third-color);
+    opacity: 0.35;
+    z-index: -1;
+  }
 }
 
 .owl-nav {

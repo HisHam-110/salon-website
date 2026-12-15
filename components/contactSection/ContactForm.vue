@@ -109,7 +109,7 @@
       popupMessage.value = response.data.message || t('MESSAGES.success');
     } catch (error) {
       popupType.value = 'error';
-      popupMessage.value = error.response.data.message || t('MESSAGES.failed');
+      popupMessage.value = error?.response?.data?.message || t('MESSAGES.failed');
     } finally {
       showPopup.value = true;
       setTimeout(() => {

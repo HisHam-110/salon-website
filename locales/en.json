@@ -32,7 +32,22 @@
     }
   },
   "BUTTONS": {
-    "send": "Send"
+    "send": "Send",
+    "whatsapp": "Chat on WhatsApp",
+    "scrollTop": "Back to Top"
+  },
+  "SEARCH": {
+    "placeholder": "Search services (Hair, Makeup, Skincare, Spa...)",
+    "noResults": "No matching services found",
+    "reset": "Show all services"
+  },
+  "FOOTER": {
+    "quickLinks": "Quick Links",
+    "legal": "Legal",
+    "followUs": "Follow Us",
+    "copyright": "All rights reserved",
+    "madeByPrefix": "Designed & Developed by",
+    "madeByBrand": "Tharad Tech"
   },
   "MESSAGES": {
     "success": "Your feedback has been sent successfully",

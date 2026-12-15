@@ -7,6 +7,7 @@ export default defineNuxtPlugin((nuxtApp) => {
 
   const axiosRequest = axios.create({
     baseURL: config.public.API, // Production "Demo" API
+    timeout: 4000,
   });
 
   axiosRequest.interceptors.request.use((config) => {
@@ -28,17 +29,7 @@ export default defineNuxtPlugin((nuxtApp) => {
       return response;
     },
     (error) => {
-      // loadingStore.stopLoading();
-      const code = error.response ? error.response.status : null;
-
-      if (code === 404) {
-        navigateTo('/404');
-      } else if (code === 500) {
-        navigateTo("/500");
-        console.error('500 SERVER ERROR', error);
-      }
-
-      // Reject the promise
+      // Reject the promise so callers can handle fallback gracefully
       return Promise.reject(error);
     }
   );

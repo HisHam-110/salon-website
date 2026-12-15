@@ -1,78 +1,164 @@
-@use "../abstarcts/variables" as *; // استدعاء المتغيرات
-@use "../abstarcts/mixins" as *; // استدعاء الميكسينات
+@use "../abstarcts/variables" as *;
+@use "../abstarcts/mixins" as *;
 
-footer {
-  background-color: rgba(131, 129, 248, 0.1);
+footer.site-footer {
+  background: linear-gradient(
+    180deg,
+    rgba(131, 129, 248, 0.08) 0%,
+    rgba(236, 142, 108, 0.1) 100%
+  );
+  padding-block: 3.5rem 1.5rem;
+  border-top: 1px solid rgba(130, 129, 248, 0.14);
 
   .top-footer {
-    @include flex(space-between, center, row);
+    padding-block-end: 2.5rem;
 
-    .logo {
-      @include size(auto, 3.5rem);
-      margin-block: 0.5rem;
+    .footer-brand {
+      .logo {
+        display: inline-block;
+        @include size(auto, 4rem);
+        margin-block-end: 1rem;
 
-      img {
-        max-inline-size: 100%;
-        max-block-size: 100%;
-        object-fit: contain;
+        img {
+          max-inline-size: 100%;
+          max-block-size: 100%;
+          object-fit: contain;
+        }
       }
 
-      @include breakpoints(sm) {
-        @include size(6rem, 3.2rem);
+      .footer-desc {
+        @include font(400, 0.95rem, #4b5563);
+        line-height: 1.9;
+        max-inline-size: 340px;
+
+        @include breakpoints(md) {
+          max-inline-size: 100%;
+        }
+      }
+    }
+
+    .footer-col {
+      .footer-heading {
+        @include font(700, 1.08rem, $font-color);
+        margin-block-end: 1.1rem;
+        position: relative;
+        padding-block-end: 0.45rem;
+
+        &::after {
+          content: "";
+          position: absolute;
+          inset-inline-start: 0;
+          inset-block-end: 0;
+          width: 2.2rem;
+          height: 3px;
+          border-radius: 999px;
+          background: linear-gradient(90deg, $main-color, $sec-color);
+        }
       }
     }
 
     .footer-links {
-      @include flex(center, center, row);
-      margin-bottom: 0;
-      padding-left: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin: 0;
+      padding: 0;
 
       li {
-        margin-inline: 1rem;
-
         .footer-link {
-          @include font(500, 1rem, $font-color);
+          @include font(500, 0.95rem, #4b5563);
           text-transform: capitalize;
-          transition: all 0.3s ease;
+          transition: color 0.25s ease, transform 0.25s ease;
           text-decoration: none;
+          display: inline-block;
 
           &:hover {
-            @include font(500, 1rem, $main-color);
+            color: $main-color;
+            transform: translateX(-4px);
+
+            [dir="ltr"] & {
+              transform: translateX(4px);
+            }
           }
         }
-      }
-
-      @include breakpoints(md) {
-        display: none;
       }
     }
 
     .social-icons {
-      @include flex(unset, center, row);
+      @include flex(flex-start, center, row);
+      flex-wrap: wrap;
+      gap: 0.75rem;
 
       .icon {
         @include flex(center, center, row);
-        @include size(1.8rem, 1.8rem);
-        border-radius: 6px;
+        @include size(2.4rem, 2.4rem);
+        border-radius: 10px;
         background-color: $main-color;
-        transition: all 0.5s ease;
+        transition: all 0.35s ease;
         text-decoration: none;
-
-        &:not(:last-of-type) {
-          margin-inline-end: 1rem;
-        }
+        box-shadow: 0 6px 14px rgba(130, 129, 248, 0.2);
 
         i {
-          @include font(500, 0.9rem, $white);
-          transform: rotate(0);
+          @include font(500, 1rem, $white);
+          transition: transform 0.4s ease;
         }
 
         &:hover {
-          background-color: $font-color;
+          background-color: $sec-color;
+          transform: translateY(-3px);
 
           i {
             transform: rotate(360deg);
           }
+        }
+      }
+    }
+  }
+
+  .bottom-footer {
+    border-top: 1px solid rgba(130, 129, 248, 0.16);
+    padding-block-start: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+
+    @include breakpoints(md) {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .copyright-text {
+      @include font(500, 0.92rem, #4b5563);
+      margin: 0;
+    }
+
+    .made-by-text {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      @include font(500, 0.95rem, #374151);
+      margin: 0;
+
+      .tharad-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.35rem 0.9rem;
+        border-radius: 50px;
+        background: linear-gradient(135deg, $main-color, $sec-color);
+        color: $white;
+        font-weight: 700;
+        font-size: 0.9rem;
+        text-decoration: none;
+        box-shadow: 0 6px 16px rgba(130, 129, 248, 0.25);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+        &:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 10px 22px rgba(236, 142, 108, 0.32);
+          color: $white;
         }
       }
     }
