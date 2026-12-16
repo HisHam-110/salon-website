@@ -69,11 +69,13 @@ export function useSalonFallbackData(locale = 'ar') {
         desc: isAr
           ? 'تصفح أقرب الصالونات إليك، قارن الأسعار والتقييمات، واختر الوقت المناسب لك بكل سهولة. متوفر الآن على متجر جوجل بلاي وأبل ستور.'
           : 'Browse nearby salons, compare prices and reviews, and book your preferred time effortlessly. Available now on Google Play and App Store.',
-        img: '/media/images/app-mockup.jpg',
+        img: '/media/images/app-screens/screen-3.png',
         images: [
-          '/media/images/app-mockup.jpg',
-          '/media/images/app-screen-services.jpg',
-          '/media/images/hero.jpg',
+          '/media/images/app-screens/screen-1.png',
+          '/media/images/app-screens/screen-2.png',
+          '/media/images/app-screens/screen-3.png',
+          '/media/images/app-screens/screen-4.png',
+          '/media/images/app-screens/screen-5.png',
         ],
       },
     },
